@@ -10,7 +10,7 @@ const PRESET = {
     de: "Softwareentwickler und Content Creator. Projekte, Kanäle und alles Weitere findest du auf meiner Website.",
     en: "Software developer and content creator. Projects, channels and more live on my website."
   },
-  website: "https://alexgaming.is-a.dev/"
+  website: "https://alexgaming.dev/"
 };
 const HANDLE_RE = /^[a-z0-9][a-z0-9_-]{2,23}$/;
 const RESERVED = new Set(["admin", "administrator", "support", "staff", "moderator", "mod", "system", "root", "alexgaming", "profile", "redeem", "auth"]);
