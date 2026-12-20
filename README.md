@@ -15,23 +15,23 @@ A bilingual (German and American English) portfolio website for Alexander Dennho
 - URL settings are saved in local storage and continue across internal navigation
 - GitHub Pages deployment through GitHub Actions
 
-The [documentation page](https://alexgaming.is-a.dev/docs/) is linked from every page. Public page-format links have been removed. The separate profile API serves JSON or Markdown only to manually approved requesters and contains curated public portfolio data, not private contact details or a home address.
+The [documentation page](https://alexgaming.dev/docs/) is linked from every page. Public page-format links have been removed. The separate profile API serves JSON or Markdown only to manually approved requesters and contains curated public portfolio data, not private contact details or a home address.
 
 When accessibility mode is enabled, Cloudflare Turnstile is intended to verify visitors before revealing readable email and phone details. The browser only contains the public site key; the Worker verifies Turnstile tokens server-side using the `TURNSTILE_SECRET` secret. Until configured, contact details remain obfuscated and the contact form remains available.
 
 ### Configure contact verification
 
-1. In Cloudflare Turnstile, register `alexgaming.is-a.dev` and copy its public site key.
+1. In Cloudflare Turnstile, register `alexgaming.dev` and copy its public site key.
 2. Set `siteKey` in [`assets/js/contact-verification-config.js`](./assets/js/contact-verification-config.js). This key is public; do not put a secret in that file.
 3. Deploy [`cloudflare/contact-verification-worker.js`](./cloudflare/contact-verification-worker.js) as a Cloudflare Worker.
 4. Add the Worker secret binding `TURNSTILE_SECRET` with the secret key from Turnstile.
 5. Create a Cloudflare KV namespace and bind it to the Worker as `PROFILE_ACCESS`.
-6. Route `alexgaming.is-a.dev/api/*` to the Worker. This covers contact verification and the profile API.
+6. Route `alexgaming.dev/api/*` to the Worker. This covers contact verification and the profile API.
 7. Publish the static site and test the human verification in accessibility mode.
 
 ### Manually approve profile API access
 
-The Worker serves `https://alexgaming.is-a.dev/api/profile/<personal-token>.json` and `https://alexgaming.is-a.dev/api/profile/<personal-token>.md`. Verify a requester yourself before sharing a token. Generate a unique token and its SHA-256 KV key locally with Node.js:
+The Worker serves `https://alexgaming.dev/api/profile/<personal-token>.json` and `https://alexgaming.dev/api/profile/<personal-token>.md`. Verify a requester yourself before sharing a token. Generate a unique token and its SHA-256 KV key locally with Node.js:
 
 ```powershell
 node -e "const c=require('node:crypto');const t=c.randomBytes(32).toString('base64url');console.log('TOKEN='+t);console.log('KV_KEY='+c.createHash('sha256').update(t).digest('hex'))"
@@ -96,14 +96,14 @@ This is a static website and does not require a build step or package installati
 
 ## Deploy to GitHub Pages
 
-The workflow in [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes the repository root whenever changes are pushed to the `main` branch. To enable deployment:
+The workflow in [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) publishes the repository root whenever changes are pushed to the `main` branch. Before deployment, it replaces accidental references to the retired website hostname and commits those corrections back to `main`. It preserves the Bluesky handle and the signed `keybase.txt` proof; update or regenerate those separately if their identities change. To enable deployment:
 
 1. Push this project to a GitHub repository.
 2. In the repository, open **Settings → Pages**.
 3. Set **Build and deployment → Source** to **GitHub Actions**.
 4. Push to `main` or run the **Deploy static portfolio to GitHub Pages** workflow from the **Actions** tab.
 
-The canonical primary domain is `https://alexgaming.is-a.dev/`; the provisional alternate is `https://alexgaming.dev/`. The [`CNAME`](./CNAME) file configures the primary domain for GitHub Pages. The alternate currently redirects to `www.alexgaming.dev`; redirecting that host to the canonical primary domain requires account-side DNS/redirect configuration. Update the canonical URLs, Open Graph URLs, sitemap, and robots file if the primary domain changes.
+The canonical primary domain is `https://alexgaming.dev/`. The [`CNAME`](./CNAME) file configures it for GitHub Pages. Point the domain's DNS at GitHub Pages and update the Cloudflare Worker route and Turnstile hostname as needed; these account-side settings cannot be changed from this repository.
 
 ## Project structure
 

@@ -16,9 +16,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Normalize website domain references
+        run: |
+          python3 scripts/normalize-domain.py
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -u
+            git commit -m "chore: update canonical domain"
+            git push
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload website artifact

@@ -1,19 +1,19 @@
-const SITE_HOSTNAME = "alexgaming.is-a.dev";
+const SITE_HOSTNAME = "alexgaming.dev";
 const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const EXPECTED_ACTION = "reveal_contact_details";
 const PUBLIC_PROFILE = {
   name: "Alexander Dennhoven",
   alternateName: "alexgamingdev",
-  website: "https://alexgaming.is-a.dev/",
+  website: "https://alexgaming.dev/",
   description: "Software developer and content creator focused on modern software engineering, open source and clear technical storytelling.",
   roles: ["Software developer", "Content creator"],
   languages: ["English", "German"],
   pages: [
-    {name: "Home", url: "https://alexgaming.is-a.dev/"},
-    {name: "About", url: "https://alexgaming.is-a.dev/about/"},
-    {name: "Channels", url: "https://alexgaming.is-a.dev/channels/"},
-    {name: "Contact form", url: "https://alexgaming.is-a.dev/contact/"},
-    {name: "Documentation", url: "https://alexgaming.is-a.dev/docs/"}
+    {name: "Home", url: "https://alexgaming.dev/"},
+    {name: "About", url: "https://alexgaming.dev/about/"},
+    {name: "Channels", url: "https://alexgaming.dev/channels/"},
+    {name: "Contact form", url: "https://alexgaming.dev/contact/"},
+    {name: "Documentation", url: "https://alexgaming.dev/docs/"}
   ],
   profiles: [
     {name: "GitHub", url: "https://github.com/alexgamingdev"},
